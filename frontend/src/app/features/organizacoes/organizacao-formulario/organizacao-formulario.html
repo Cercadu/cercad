@@ -1,0 +1,133 @@
+
+<div class="formulario-card">
+
+  <!-- CABEÇALHO -->
+  <div class="formulario-cabecalho">
+    <div>
+      <h2>
+        {{ organizacao ? 'Editar organização' : 'Nova organização' }}
+      </h2>
+
+      <p>
+        {{
+        organizacao
+        ? 'Altere os dados da organização.'
+        : 'Preencha os dados para cadastrar.'
+        }}
+      </p>
+    </div>
+
+    <!-- FECHAR POPUP -->
+    <button
+      type="button"
+      class="fechar"
+      (click)="cancelar.emit()"
+      [disabled]="salvando"
+      aria-label="Fechar formulário">
+      ✕
+    </button>
+  </div>
+
+  <!-- FORMULÁRIO DE CADASTRO E EDIÇÃO -->
+  <form [formGroup]="formulario" (ngSubmit)="salvar()">
+
+    <!-- NOME DA ORGANIZAÇÃO -->
+    <div class="campo">
+      <label for="nome">
+        Nome da organização
+      </label>
+
+      <input
+        id="nome"
+        type="text"
+        formControlName="nome"
+        placeholder="Ex.: Paróquia São José"
+        autocomplete="organization"
+        maxlength="255"
+        [attr.aria-invalid]="
+          formulario.controls.nome.touched &&
+          formulario.controls.nome.invalid
+        "
+      />
+
+      @if (
+      formulario.controls.nome.touched &&
+      formulario.controls.nome.hasError('required')
+      ) {
+      <small class="erro">
+        Informe o nome da organização.
+      </small>
+      }
+    </div>
+
+    <!-- TIPO DA ORGANIZAÇÃO -->
+    <div class="campo">
+      <label for="tipo">
+        Tipo da organização
+      </label>
+
+      <select
+        id="tipo"
+        formControlName="tipo"
+        [attr.aria-invalid]="
+          formulario.controls.tipo.touched &&
+          formulario.controls.tipo.invalid
+        "
+      >
+        <option value="">Selecione um tipo</option>
+        <option value="AGENCIA">Agência</option>
+        <option value="CLINICA">Clínica</option>
+        <option value="DELIVERY">Delivery</option>
+        <option value="HAMBURGUERIA">Hamburgueria</option>
+        <option value="IGREJA">Igreja</option>
+        <option value="LOJA">Loja</option>
+        <option value="OUTROS">Outros</option>
+        <option value="PIZZARIA">Pizzaria</option>
+      </select>
+
+      @if (
+      formulario.controls.tipo.touched &&
+      formulario.controls.tipo.hasError('required')
+      ) {
+      <small class="erro">
+        Selecione o tipo da organização.
+      </small>
+      }
+    </div>
+
+    <!-- MENSAGEM DE ERRO DA API -->
+    @if (erro) {
+    <p class="erro" role="alert">
+      {{ erro }}
+    </p>
+    }
+
+    <!-- BOTÕES DO FORMULÁRIO -->
+    <div class="acoes">
+
+      <button
+        type="button"
+        class="secundario"
+        [disabled]="salvando"
+        (click)="cancelar.emit()">
+        Cancelar
+      </button>
+
+      <button
+        type="submit"
+        class="primario"
+        [disabled]="salvando">
+
+        @if (salvando) {
+        Salvando...
+        } @else if (organizacao) {
+        Salvar alterações
+        } @else {
+        Cadastrar organização
+        }
+
+      </button>
+    </div>
+
+  </form>
+</div>

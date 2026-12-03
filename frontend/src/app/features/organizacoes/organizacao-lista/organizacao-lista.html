@@ -1,0 +1,199 @@
+
+<div class="layout">
+
+  <!-- MENU LATERAL -->
+  <aside class="sidebar">
+    <h2>Cercad</h2>
+
+    <nav>
+      <a class="ativo">Organizações</a>
+    </nav>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main class="conteudo">
+
+    <header class="cabecalho">
+      <div>
+        <small>Cadastros / Organizações</small>
+        <h1>Organizações</h1>
+        <p>Gerencie as organizações cadastradas.</p>
+      </div>
+
+      <button
+        type="button"
+        (click)="abrirFormulario()">
+        + Nova organização
+      </button>
+    </header>
+
+    <!-- MENSAGENS -->
+    @if (mensagemSucesso) {
+    <div class="alerta-sucesso" role="status">
+      {{ mensagemSucesso }}
+    </div>
+    }
+
+    @if (erro) {
+    <div class="alerta-erro" role="alert">
+      {{ erro }}
+    </div>
+    }
+
+    <!-- PAINEL -->
+    <section class="painel">
+
+      <div class="painel-titulo">
+        <h3>Organizações cadastradas</h3>
+
+        <span>
+          {{ organizacoes.length }} registros encontrados
+        </span>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filtros">
+
+        <div class="filtro-pesquisa">
+          <label for="pesquisa">
+            Pesquisar organização
+          </label>
+
+          <input
+            id="pesquisa"
+            type="search"
+            [(ngModel)]="filtroPesquisa"
+            (ngModelChange)="carregarOrganizacoes()"
+            placeholder="Pesquisar por nome..."
+          />
+        </div>
+
+        <div class="filtro-tipo">
+          <label for="tipoFiltro">
+            Filtrar por tipo
+          </label>
+
+          <select
+            id="tipoFiltro"
+            [(ngModel)]="filtroTipo"
+            (ngModelChange)="carregarOrganizacoes()">
+
+            <option value="">Todos os tipos</option>
+            <option value="AGENCIA">Agência</option>
+            <option value="CLINICA">Clínica</option>
+            <option value="DELIVERY">Delivery</option>
+            <option value="HAMBURGUERIA">Hamburgueria</option>
+            <option value="IGREJA">Igreja</option>
+            <option value="LOJA">Loja</option>
+            <option value="OUTROS">Outros</option>
+            <option value="PIZZARIA">Pizzaria</option>
+
+          </select>
+        </div>
+
+        <button
+          type="button"
+          class="btn-limpar"
+          (click)="limparFiltros()">
+          Limpar filtros
+        </button>
+
+      </div>
+
+      <!-- RESULTADOS -->
+      @if (carregando) {
+
+      <p role="status">Carregando organizações...</p>
+
+      } @else if (erro && organizacoes.length === 0) {
+
+      <button
+        type="button"
+        class="btn-limpar"
+        (click)="carregarOrganizacoes()">
+        Tentar novamente
+      </button>
+
+      } @else if (organizacoes.length === 0) {
+
+      <div class="sem-resultados">
+        Nenhuma organização encontrada.
+      </div>
+
+      } @else {
+
+      <div class="tabela-container">
+        <table>
+
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Ações</th>
+          </tr>
+          </thead>
+
+          <tbody>
+          @for (organizacao of organizacoes; track organizacao.id) {
+
+          <tr>
+            <td>{{ organizacao.id }}</td>
+
+            <td>{{ organizacao.nome }}</td>
+
+            <td>{{ organizacao.tipo }}</td>
+
+            <td>
+              <div class="acoes-tabela">
+
+                <button
+                  type="button"
+                  class="btn-editar"
+                  [disabled]="excluindoId !== null"
+                  (click)="editarOrganizacao(organizacao)">
+                  Editar
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-excluir"
+                  [disabled]="excluindoId !== null"
+                  (click)="excluirOrganizacao(organizacao)">
+
+                  {{
+                  excluindoId === organizacao.id
+                  ? 'Excluindo...'
+                  : 'Excluir'
+                  }}
+
+                </button>
+
+              </div>
+            </td>
+          </tr>
+
+          }
+          </tbody>
+
+        </table>
+      </div>
+
+      }
+
+    </section>
+  </main>
+</div>
+
+<!-- POPUP DE CADASTRO E EDIÇÃO -->
+@if (mostrarFormulario) {
+<div class="modal-fundo">
+
+  <app-organizacao-formulario
+    [organizacao]="organizacaoSelecionada"
+    (cadastrado)="aoCadastrar()"
+    (cancelar)="fecharFormulario()">
+  </app-organizacao-formulario>
+
+</div>
+}

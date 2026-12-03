@@ -1,0 +1,31 @@
+
+### Cercad - Java / Maven ###
+**/target/
+**/out/
+**/*.class
+
+### Angular ###
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+### Banco de dados local ###
+/data/
+**/*.mv.db
+**/*.trace.db
+**/*.sqlite
+
+### Credenciais e arquivos locais ###
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-secrets.properties
+**/application-secrets.yml
+
+### Inicializador local ###
+/iniciar-cercad.bat
+
+### Logs ###
+*.log
